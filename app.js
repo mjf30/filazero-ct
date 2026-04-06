@@ -16,11 +16,11 @@ const CARDAPIO = {
 };
 
 const DEFAULT_SCHEDULE = [
-  { dia: 'Seg', aulas: [{ h: '10:00 - 11:40', n: 'C\u00e1lculo III' }, { h: '13:00 - 14:40', n: 'F\u00edsica II' }] },
-  { dia: 'Ter', aulas: [{ h: '08:00 - 09:40', n: '\u00c1lgebra Linear' }, { h: '11:00 - 12:40', n: 'Prog. Comp.' }] },
-  { dia: 'Qua', aulas: [{ h: '10:00 - 11:40', n: 'C\u00e1lculo III' }, { h: '13:00 - 14:40', n: 'F\u00edsica II' }] },
-  { dia: 'Qui', aulas: [{ h: '08:00 - 09:40', n: '\u00c1lgebra Linear' }, { h: '11:00 - 12:40', n: 'Prog. Comp.' }] },
-  { dia: 'Sex', aulas: [{ h: '10:00 - 11:40', n: 'C\u00e1lculo III' }, { h: '15:00 - 16:40', n: 'Lab. F\u00edsica' }] },
+  { dia: 'Seg', aulas: [{ h: '10:00 - 12:00', n: 'C\u00e1lculo III' }, { h: '13:00 - 15:00', n: 'F\u00edsica II' }] },
+  { dia: 'Ter', aulas: [{ h: '08:00 - 10:00', n: '\u00c1lgebra Linear' }, { h: '10:00 - 12:00', n: 'Prog. Comp.' }] },
+  { dia: 'Qua', aulas: [{ h: '10:00 - 12:00', n: 'C\u00e1lculo III' }, { h: '13:00 - 15:00', n: 'F\u00edsica II' }] },
+  { dia: 'Qui', aulas: [{ h: '08:00 - 10:00', n: '\u00c1lgebra Linear' }, { h: '10:00 - 12:00', n: 'Prog. Comp.' }] },
+  { dia: 'Sex', aulas: [{ h: '10:00 - 12:00', n: 'C\u00e1lculo III' }, { h: '15:00 - 17:00', n: 'Lab. F\u00edsica' }] },
 ];
 
 // Simulated queue that changes over time

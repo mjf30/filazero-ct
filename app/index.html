@@ -16,177 +16,182 @@
     <div class="splash-icon">🍽️</div>
     <h1>FilaZero CT</h1>
     <p>Nunca mais perca aula por causa da fila</p>
-    <button class="splash-btn" onclick="closeSplash()">Entrar</button>
+    <button class="splash-btn" onclick="showOnboarding()">Começar</button>
   </div>
 
-  <!-- STATUS BAR -->
-  <div class="status-bar">
-    <span>9:41</span>
-    <span>FilaZero CT</span>
-    <span>100% 🔋</span>
-  </div>
+  <!-- ONBOARDING -->
+  <div class="splash hidden" id="onboarding" style="justify-content:flex-start; padding-top:80px">
+    <div class="splash-icon" style="font-size:48px; margin-bottom:12px">👋</div>
+    <h1 style="font-size:26px">Bem-vindo ao FilaZero</h1>
+    <p style="margin-bottom:32px">Preencha seus dados para personalizar</p>
 
-  <!-- HEADER -->
-  <div class="header">
-    <div class="header-top">
-      <div>
-        <div class="header-greeting">Bom dia,</div>
-        <div class="header-name">Murilo 👋</div>
-      </div>
-      <div class="header-actions">
-        <button class="header-btn" onclick="nav('notif')">
-          🔔
-          <span class="notif-badge"></span>
-        </button>
-        <button class="header-btn" onclick="nav('perfil')">👤</button>
-      </div>
+    <div style="width:85%; max-width:320px">
+      <label style="font-size:13px; opacity:0.8; display:block; text-align:left; margin-bottom:4px">Seu nome</label>
+      <input type="text" id="ob-name" placeholder="Ex: Murilo Figueiredo"
+        style="width:100%; padding:14px 16px; border-radius:12px; border:2px solid rgba(255,255,255,0.25); background:rgba(255,255,255,0.12); color:white; font-size:16px; outline:none; margin-bottom:16px; box-sizing:border-box"
+        onfocus="this.style.borderColor='rgba(255,255,255,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.25)'">
+
+      <label style="font-size:13px; opacity:0.8; display:block; text-align:left; margin-bottom:4px">Curso</label>
+      <input type="text" id="ob-curso" placeholder="Ex: Engenharia de Computação"
+        style="width:100%; padding:14px 16px; border-radius:12px; border:2px solid rgba(255,255,255,0.25); background:rgba(255,255,255,0.12); color:white; font-size:16px; outline:none; margin-bottom:28px; box-sizing:border-box"
+        onfocus="this.style.borderColor='rgba(255,255,255,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.25)'">
+
+      <button class="splash-btn" onclick="finishOnboarding()" style="width:100%; margin-top:0">Entrar</button>
     </div>
   </div>
 
-  <!-- QUICK STATS -->
-  <div class="quick-stats">
-    <div class="stat-card" id="stat-wait"></div>
-    <div class="stat-card" id="stat-people"></div>
-    <div class="stat-card" id="stat-best"></div>
-  </div>
+  <!-- MAIN APP (hidden until onboarding done) -->
+  <div id="main-app" style="display:none; flex-direction:column; height:100%">
 
-  <!-- ===== HOME ===== -->
-  <div class="screen active" id="s-home">
-
-    <div class="suggestion-banner" id="suggestion-banner"></div>
-
-    <div class="section">
-      <div class="section-header">
-        <span class="section-title">Lotacao por horario</span>
-        <button class="section-action" onclick="nav('fila')">Ver mais</button>
-      </div>
-      <div class="card">
-        <div class="chart"><div class="bars" id="chart-home"></div></div>
-      </div>
+    <!-- STATUS BAR -->
+    <div class="status-bar">
+      <span id="clock">9:41</span>
+      <span>FilaZero CT</span>
+      <span>100% 🔋</span>
     </div>
 
-    <div class="section">
-      <div class="section-header">
-        <span class="section-title">Cardapio de hoje</span>
-      </div>
-      <div class="card" id="cardapio"></div>
-    </div>
-
-  </div>
-
-  <!-- ===== FILA ===== -->
-  <div class="screen" id="s-fila">
-    <div style="text-align:center; margin-top:12px">
-      <div class="live-indicator"><span class="live-dot"></span>AO VIVO</div>
-    </div>
-
-    <div class="card">
-      <div class="queue-hero" id="queue-hero"></div>
-    </div>
-
-    <div class="section">
-      <div class="section-header">
-        <span class="section-title">Ocupacao por horario</span>
-      </div>
-      <div class="card">
-        <div class="chart"><div class="bars" id="chart-fila"></div></div>
-      </div>
-    </div>
-
-    <div class="card" style="display:flex; gap:16px; align-items:center">
-      <span style="font-size:24px">📍</span>
-      <div>
-        <div style="font-size:14px; font-weight:600">RU do Centro de Tecnologia</div>
-        <div style="font-size:12px; color:var(--text-secondary)">10:30 - 14:30 · R$ 2,00 (alunos)</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===== RESERVA ===== -->
-  <div class="screen" id="s-reserva">
-    <div style="margin-top:12px">
-      <div class="reservation-hero" id="reservation-hero"></div>
-    </div>
-
-    <div class="card">
-      <div style="font-size:13px; font-weight:700; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:12px">Linha do tempo</div>
-      <div class="timeline" id="timeline"></div>
-    </div>
-
-    <button class="btn btn-accent" style="margin-top:4px" onclick="alert('Reserva mantida. Seu horario esta garantido!')">Confirmar reserva</button>
-  </div>
-
-  <!-- ===== PERFIL ===== -->
-  <div class="screen" id="s-perfil">
-    <div class="card" style="margin-top:12px">
-      <div class="profile-card">
-        <div class="avatar">MF</div>
-        <div class="profile-name">Murilo Figueiredo</div>
-        <div class="profile-sub">Engenharia · CT/UFRJ</div>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-header"><span class="section-title">Aulas de hoje</span></div>
-      <div class="card" id="today-sched"></div>
-    </div>
-
-    <div class="section">
-      <div class="section-header"><span class="section-title">Grade semanal</span></div>
-      <div class="card" id="week-sched"></div>
-    </div>
-
-    <div class="section">
-      <div class="section-header"><span class="section-title">Configuracoes</span></div>
-      <div class="card">
-        <div class="setting-row">
-          <div class="setting-icon blue">🔔</div>
-          <div class="setting-info"><h4>Notificacoes de fila</h4><p>Avisar quando a fila estiver curta</p></div>
-          <div class="toggle"></div>
+    <!-- HEADER -->
+    <div class="header">
+      <div class="header-top">
+        <div>
+          <div class="header-greeting" id="greeting">Bom dia,</div>
+          <div class="header-name" id="user-name">Murilo 👋</div>
         </div>
-        <div class="setting-row">
-          <div class="setting-icon green">🤖</div>
-          <div class="setting-info"><h4>Reserva automatica</h4><p>Reservar melhor horario automaticamente</p></div>
-          <div class="toggle"></div>
-        </div>
-        <div class="setting-row">
-          <div class="setting-icon orange">📱</div>
-          <div class="setting-info"><h4>Integracao SIGA</h4><p>Sincronizar grade de aulas</p></div>
-          <div class="toggle"></div>
+        <div class="header-actions">
+          <button class="header-btn" onclick="nav('notif')">
+            🔔<span class="notif-badge"></span>
+          </button>
+          <button class="header-btn" onclick="nav('perfil')">👤</button>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- ===== NOTIFICAÇÕES ===== -->
-  <div class="screen" id="s-notif">
-    <div class="section" style="margin-top:12px">
-      <div class="section-header"><span class="section-title">Notificacoes</span></div>
-      <div class="card" id="notif-list"></div>
+    <!-- QUICK STATS -->
+    <div class="quick-stats">
+      <div class="stat-card" id="stat-wait"></div>
+      <div class="stat-card" id="stat-people"></div>
+      <div class="stat-card" id="stat-best"></div>
     </div>
-  </div>
 
-  <!-- BOTTOM NAV -->
-  <div class="bottom-nav">
-    <button class="nav-item active" data-s="home" onclick="nav('home')">
-      <span class="icon">🏠</span>Inicio
-    </button>
-    <button class="nav-item" data-s="fila" onclick="nav('fila')">
-      <span class="icon">📊</span>Fila
-    </button>
-    <button class="nav-item" data-s="reserva" onclick="nav('reserva')">
-      <span class="icon">📅</span>Reserva
-    </button>
-    <button class="nav-item" data-s="perfil" onclick="nav('perfil')">
-      <span class="icon">👤</span>Perfil
-    </button>
-    <button class="nav-item" data-s="notif" onclick="nav('notif')">
-      <span class="icon">🔔</span>Alertas
-    </button>
-  </div>
+    <!-- ===== HOME ===== -->
+    <div class="screen active" id="s-home">
+      <div class="suggestion-banner" id="suggestion-banner"></div>
+
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">Lotação por horário</span>
+          <button class="section-action" onclick="nav('fila')">Ver mais</button>
+        </div>
+        <div class="card"><div class="chart"><div class="bars" id="chart-home"></div></div></div>
+      </div>
+
+      <div class="section">
+        <div class="section-header"><span class="section-title">Cardápio de hoje</span></div>
+        <div class="card" id="cardapio"></div>
+      </div>
+    </div>
+
+    <!-- ===== FILA ===== -->
+    <div class="screen" id="s-fila">
+      <div style="text-align:center; margin-top:12px">
+        <div class="live-indicator"><span class="live-dot"></span>AO VIVO</div>
+      </div>
+      <div class="card"><div class="queue-hero" id="queue-hero"></div></div>
+      <div class="section">
+        <div class="section-header"><span class="section-title">Ocupação por horário</span></div>
+        <div class="card"><div class="chart"><div class="bars" id="chart-fila"></div></div></div>
+      </div>
+      <div class="card" style="display:flex; gap:16px; align-items:center">
+        <span style="font-size:24px">📍</span>
+        <div>
+          <div style="font-size:14px; font-weight:600">RU do Centro de Tecnologia</div>
+          <div style="font-size:12px; color:var(--text-secondary)">10:30 – 14:30 · R$ 2,00 (alunos)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== RESERVA ===== -->
+    <div class="screen" id="s-reserva">
+      <div style="margin-top:12px">
+        <div class="reservation-hero" id="reservation-hero"></div>
+      </div>
+      <div class="card">
+        <div style="font-size:13px; font-weight:700; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:12px">Linha do tempo</div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+      <button class="btn btn-accent" id="btn-confirmar" style="margin-top:4px" onclick="confirmReserva()">Confirmar reserva</button>
+    </div>
+
+    <!-- ===== PERFIL ===== -->
+    <div class="screen" id="s-perfil">
+      <div class="card" style="margin-top:12px">
+        <div class="profile-card">
+          <div class="avatar" id="profile-initials">MF</div>
+          <div class="profile-name" id="profile-name" onclick="editName()" style="cursor:pointer" title="Clique para editar">Murilo Figueiredo</div>
+          <div class="profile-sub" id="profile-curso" onclick="editCurso()" style="cursor:pointer" title="Clique para editar">Engenharia · CT/UFRJ</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-header"><span class="section-title">Aulas de hoje</span></div>
+        <div class="card" id="today-sched"></div>
+      </div>
+      <div class="section">
+        <div class="section-header"><span class="section-title">Grade semanal</span></div>
+        <div class="card" id="week-sched"></div>
+      </div>
+      <div class="section">
+        <div class="section-header"><span class="section-title">Configurações</span></div>
+        <div class="card">
+          <div class="setting-row">
+            <div class="setting-icon blue">🔔</div>
+            <div class="setting-info"><h4>Notificações de fila</h4><p>Avisar quando a fila estiver curta</p></div>
+            <div class="toggle on" id="toggle-notif" onclick="toggleNotif()"></div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-icon green">🤖</div>
+            <div class="setting-info"><h4>Reserva automática</h4><p>Reservar melhor horário automaticamente</p></div>
+            <div class="toggle off" id="toggle-auto" onclick="toggleAuto()"></div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-icon orange">📱</div>
+            <div class="setting-info"><h4>Integração SIGA</h4><p>Sincronizar grade de aulas</p></div>
+            <div class="toggle on"></div>
+          </div>
+        </div>
+      </div>
+      <button class="btn" style="margin-top:8px; background:#f1f5f9; color:var(--text-secondary)" onclick="resetApp()">Resetar dados do app</button>
+    </div>
+
+    <!-- ===== NOTIFICAÇÕES ===== -->
+    <div class="screen" id="s-notif">
+      <div class="section" style="margin-top:12px">
+        <div class="section-header"><span class="section-title">Notificações</span></div>
+        <div class="card" id="notif-list"></div>
+      </div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div class="bottom-nav">
+      <button class="nav-item active" data-s="home" onclick="nav('home')"><span class="icon">🏠</span>Início</button>
+      <button class="nav-item" data-s="fila" onclick="nav('fila')"><span class="icon">📊</span>Fila</button>
+      <button class="nav-item" data-s="reserva" onclick="nav('reserva'); renderReserva()"><span class="icon">📅</span>Reserva</button>
+      <button class="nav-item" data-s="perfil" onclick="nav('perfil')"><span class="icon">👤</span>Perfil</button>
+      <button class="nav-item" data-s="notif" onclick="nav('notif')"><span class="icon">🔔</span>Alertas</button>
+    </div>
+
+  </div><!-- /main-app -->
 
 </div>
 
 <script src="app.js"></script>
+<script>
+// Live clock
+setInterval(() => {
+  const n = new Date();
+  const el = document.getElementById('clock');
+  if (el) el.textContent = `${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`;
+}, 10000);
+</script>
+
 </body>
 </html>
